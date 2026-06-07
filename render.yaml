@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pythoniot-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        scope: run
+      - key: TELEGRAM_CHAT_ID
+        scope: run
