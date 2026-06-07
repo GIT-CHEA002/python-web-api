@@ -217,6 +217,26 @@ def clear_log():
     return jsonify({"status": "ok", "message": "In-memory log cleared"}), 200
 
 
+@app.route("/", methods=["GET"])
+def index():
+    """Root endpoint with API documentation."""
+    return jsonify({
+        "service": "PythonIOT Face Recognition API",
+        "version": "1.0",
+        "status": "running",
+        "endpoints": {
+            "GET /api/health": "Health check & status",
+            "GET /api/results": "List recognition results (add ?limit=50 ?image=true)",
+            "GET /api/latest": "Get latest detection with base64 image",
+            "GET /api/history": "Get full persistent log",
+            "POST /api/recognition": "Submit face recognition data",
+            "DELETE /api/clear": "Clear in-memory log"
+        },
+        "telegram_configured": bool(TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID),
+        "timestamp": datetime.now().isoformat(timespec="seconds"),
+    }), 200
+
+
 @app.route("/api/health", methods=["GET"])
 def health():
     """Health check — useful for Flutter app to test connectivity."""
