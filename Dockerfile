@@ -25,9 +25,9 @@ ENV FLASK_ENV=production
 # Expose port
 EXPOSE 5000
 
-# Health check endpoint
+# Health check endpoint (use PORT env var, default to 5000)
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/health').read()"
+    CMD python -c "import urllib.request, os; port=os.environ.get('PORT', '5000'); urllib.request.urlopen(f'http://localhost:{port}/api/health').read()"
 
-# Run Flask server on all interfaces
-CMD ["python", "-m", "flask", "run", "--host=0.0.0.0", "--port=5000"]
+# Run Flask server on all interfaces (use PORT env var from Render)
+CMD sh -c "flask run --host=0.0.0.0 --port=${PORT:-5000}"
